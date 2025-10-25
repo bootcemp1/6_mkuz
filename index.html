@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>6-Maktab — Sayti</title>
+  <style>
+    :root{
+      --primary:#004080;
+      --accent:#0066cc;
+      --bg:#f7f9fc;
+      --card:#ffffff;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;color:#222;}
+    nav{
+      background:var(--primary);
+      color:#fff;
+      padding:14px 20px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+      z-index:10;
+      box-shadow:0 2px 6px rgba(0,0,0,.08);
+    }
+    .logo{font-weight:700;cursor:pointer;font-size: 30px;}
+    .navlinks{display:flex;gap:14px;align-items:center}
+    .navlinks a{color:#fff;text-decoration:none;font-weight:600;margin-right: 25px;font-size: 20px;}
+    .navlinks a:hover{color:var(--accent)}
+    .container{max-width:1000px;margin:28px auto;padding:0 16px}
+    .hero{background:url('./img/6maktab.png') center/cover no-repeat;height:300px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.6);margin-bottom:20px}
+    .hero h1{margin:0;font-size:1.5rem;text-align:center;padding:0 12px;margin-top: 200px;}
+    .panel{background:var(--card);padding:16px;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.06);margin-top:18px}
+    .small{font-size:.9rem;color:#666}
+    input[type="text"], input[type="password"], textarea{width:100%;padding:10px;border:1px solid #e0e6ef;border-radius:8px;font-size:1rem}
+    input[type="file"]{font-size:.95rem}
+    button{background:var(--primary);color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600}
+    button.secondary{background:var(--accent)}
+    button.danger{background:#c0392b}
+    .flex{display:flex;gap:10px;align-items:center}
+    .hidden{display:none}
+    .news-section h2{color:var(--primary);margin-bottom:12px;border-bottom:3px solid var(--primary);display:inline-block;padding-bottom:6px}
+    .news-list{list-style:none;padding:0;margin:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+    .news-item{background:var(--card);padding:14px;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.06);display:flex;gap:12px;align-items:flex-start}
+    .news-item img{width:600px;height:400px;object-fit:cover;border-radius:6px;flex-shrink:0}
+    .news-item h3{margin:0 0 6px;color:var(--primary);font-size:1.5rem;}
+    .news-item p{margin:0;color:#444;font-size:1rem;}
+    .news-actions{margin-top:12px;display:flex;gap:8px}
+    @media(max-width:640px){
+      .news-item{flex-direction:column;align-items:center;text-align:center}
+      .news-item img{width:100%;height:180px}
+      .hero{height:200px}
+      
+    }
+  </style>
+</head>
+<body>
+<!-- ADMIN PANEL — faqat admin ko‘radi -->
+<div id="adminPanel" class="panel hidden" style="margin-top: 30px;">
+  <h3>👑 Admin panel</h3>
+  <p style="color:#555;font-size:14px;">Bu yerda sayt kodini tahrirlab, ko‘rishingiz mumkin.</p>
+  <textarea id="adminCode" style="width:100%;height:300px;font-family:monospace;font-size:14px"></textarea>
+  <div style="margin-top:10px;display:flex;gap:10px;">
+    <button onclick="applyCode()">O‘zgarishni ko‘rish (preview)</button>
+    <button class="danger" onclick="closeAdminPanel()">Yopish</button>
+  </div>
+</div>
+
+  <nav>
+    <div class="logo" onclick="location.reload()"><img style="width: 250px;height: 70px;" src="./images/{D9AFE6E6-7142-47BF-BEF7-8F63D10086DC}.png" alt=""></div>
+    <div class="navlinks">
+      <a href="./html/malumot.html">6-maktab ma'lumotlari</a>
+      <a href="./html/darsjadvali.html">Dars jadvali</a>
+      <a href="https://10.maktab.uz/uz/page/rule">Maktab qoidalari</a>
+      <a href="./html/inde.html">Elektron kutubxona</a>
+      <a href="./html/fastchat.html">sun'iy intelekt</a>
+
+      <span id="navUser" class="small hidden" style="color:#fff;font-weight:700"></span>
+      <button id="logoutBtn" class="hidden danger" onclick="logout()">Chiqish</button>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <section class="hero">
+      <h1>6-maktab saytiga xush kelibsiz</h1>
+    </section>
+
+    <!-- ... oldingi kodlar ... -->
+
+<div class="section">
+  <h2>III. O‘quvchilarga ta’qiqlanadi</h2>
+  <ul>
+    <li>Tartibsiz kiyimda, bo‘yanib kelish.</li>
+    <li>Spirtli ichimlik, sigaret, portlovchi modda olib kelish.</li>
+    <li>Baqirish, yugurish, shovqin ko‘tarish.</li>
+    <li>O‘qituvchi ruxsatisiz jihozlardan foydalanish.</li>
+    <li>Axlat tashlash, devorlarni buzg‘unchilik qilish.</li>
+  </ul>
+
+  <div style="display: flex; align-items: center; gap: 20px; margin-top: 20px;">
+    <img src="./images/telefon.png" alt="" style="width: 150px; height: auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">
+    <p style="max-width: 600px; font-size: 16px; color: #555;">
+      <strong>Diqqat!</strong> Maktab ichida mobil telefonlardan foydalanish qat'iyan taqiqlanadi. Telefonlar dars jarayonini bezovta qilmasligi va o‘quvchilarning e'tiborini jamlashlari uchun maktab hududida telefonlarni o‘chirgan holda saqlash lozim.
+    </p>
+  </div>
+</div>
+
+<!-- ... keyingi kodlar ... -->
+
+
+    <div class="headerone">
+      <h1 align="center">O‘QUVCHILAR UCHUN MAKTABNING <br> ICHKI TARTIB VA ODOB-AHLOQ QOIDALARI</h1>
+      <img src="./images/qoida.png" alt="">
+    </div>
+
+  <!-- <footer style="background:#222;color:#aaa;padding:18px 20px;text-align:center;margin-top:29%">
+    <p style="margin:0">
+      <a href="https://emaktab.uz" target="_blank" style="color:#aaa;text-decoration:none">emaktab.uz</a> |
+      <a href="mailto:info@maktab.uz" style="color:#aaa;text-decoration:none">info@maktab.uz</a> 
+    </p>
+  </footer> -->
+  <style>
+    .headerone h1{
+      color: #0066cc;
+    }
+    .headerone img{
+      margin-left: -200px;
+    }
+  </style>
+<script>
+
+  const newsKey = "maktab6_news_v1";
+
+  document.addEventListener("DOMContentLoaded", () => {
+    loadNews();
+    checkSession();
+  });
+
+  // Sessiya tekshirish
+  function checkSession() {
+    const logged = sessionStorage.getItem("loggedUser");
+    if (logged && allowedUsers[logged]) setLoggedIn(logged);
+    else setLoggedOut();
+  }
+
+  // Login bo'lgan holat
+  function setLoggedIn(username) {
+    document.getElementById('navUser').textContent = "Kirish: " + (allowedUsers[username].name || username);
+    document.getElementById('navUser').classList.remove('hidden');
+    document.getElementById('logoutBtn').classList.remove('hidden');
+    document.getElementById('loginPanel').classList.add('hidden');
+    document.getElementById('addNewsPanel').classList.remove('hidden');
+  }
+
+  // Logout holat
+  function setLoggedOut() {
+    document.getElementById('navUser').classList.add('hidden');
+    document.getElementById('logoutBtn').classList.add('hidden');
+    document.getElementById('loginPanel').classList.remove('hidden');
+    document.getElementById('addNewsPanel').classList.add('hidden');
+  }
+
+  // Kirish funksiyasi
+  function login() {
+    const loginVal = document.getElementById('loginInput').value.trim();
+    const passVal = document.getElementById('passwordInput').value;
+    if (allowedUsers[loginVal] && allowedUsers[loginVal].pwd === passVal) {
+      sessionStorage.setItem("loggedUser", loginVal);
+      setLoggedIn(loginVal);
+      alert("Kirish muvaffaqiyatli ✅");
+    } else {
+      alert("Login yoki parol noto‘g‘ri ❌");
+    }
+  }
+
+  // Chiqish funksiyasi
+  function logout() {
+    sessionStorage.removeItem("loggedUser");
+    setLoggedOut();
+    alert("Chiqdingiz.");
+  }
+
+  // Yangiliklarni yuklash va ko‘rsatish
+  function loadNews() {
+    let arr = [];
+    try {
+      const st = localStorage.getItem(newsKey);
+      if (st) arr = JSON.parse(st);
+    } catch (e) { arr = []; }
+    renderNews(arr);
+  }
+
+  // Yangiliklarni ro'yxatda ko'rsatish
+  function renderNews(arr) {
+    const ul = document.getElementById('newsList');
+    ul.innerHTML = "";
+    if (!arr || arr.length === 0) {
+      document.getElementById('noNewsMsg').style.display = 'block';
+      return;
+    } else {
+      document.getElementById('noNewsMsg').style.display = 'none';
+    }
+    const logged = sessionStorage.getItem("loggedUser");
+
+    arr.forEach((item, index) => {
+      const li = document.createElement('li');
+      li.className = 'news-item';
+      li.innerHTML = `
+        ${item.img ? `<img src="${item.img}" alt="Yangilik rasmi">` : ''}
+        <div>
+          <h3>${escapeHtml(item.title)}</h3>
+          <p>${escapeHtml(item.desc)}</p>
+          <p class="small">👤 Muallif: <b>${escapeHtml(item.author || "Noma'lum")}</b></p>
+          ${logged === item.login ? `
+            <div class="news-actions">
+              <button class="secondary" onclick="editNews(${index})">✏️ Tahrirlash</button>
+              <button class="danger" onclick="deleteNews(${index})">🗑️ O‘chirish</button>
+            </div>` : ''}
+        </div>
+      `;
+      ul.appendChild(li);
+    });
+  }
+
+  // XSS dan himoya uchun
+  function escapeHtml(str) {
+    if (!str) return "";
+    return str.replace(/[&<>"']/g, function(m){
+      return ({
+        '&':'&amp;',
+        '<':'&lt;',
+        '>':'&gt;',
+        '"':'&quot;',
+        "'":'&#39;'
+      })[m];
+    });
+  }
+
+  // Yangilik qo'shish
+  function addNews() {
+    const title = document.getElementById('titleInput').value.trim();
+    const desc = document.getElementById('descInput').value.trim();
+    const file = document.getElementById('imageInput').files[0];
+        if (!title || !desc) {
+      alert("Iltimos, sarlavha va izohni to'ldiring.");
+      return;
+    }
+
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        saveNews(title, desc, event.target.result);
+      };
+      reader.readAsDataURL(file);
+    } else {
+      saveNews(title, desc, null);
+    }
+  }
+
+  // Yangilikni saqlash funksiyasi
+  function saveNews(title, desc, imgData) {
+    const loggedUser = sessionStorage.getItem("loggedUser");
+    if (!loggedUser) {
+      alert("Iltimos, avval tizimga kiring.");
+      return;
+    }
+    let newsArr = [];
+    try {
+      const stored = localStorage.getItem(newsKey);
+      if (stored) newsArr = JSON.parse(stored);
+    } catch(e) {
+      newsArr = [];
+    }
+
+    newsArr.unshift({
+      title: title,
+      desc: desc,
+      img: imgData,
+      login: loggedUser,
+      author: allowedUsers[loggedUser].name
+    });
+
+    try {
+      localStorage.setItem(newsKey, JSON.stringify(newsArr));
+      renderNews(newsArr);
+      clearAddNewsForm();
+      document.getElementById('addMsg').textContent = "Yangilik muvaffaqiyatli qo'shildi!";
+      setTimeout(() => {
+        document.getElementById('addMsg').textContent = "";
+      }, 3000);
+    } catch (e) {
+      alert("Yangiliklarni saqlashda xatolik yuz berdi.");
+    }
+  }
+
+  // Qo'shish formasini tozalash
+  function clearAddNewsForm() {
+    document.getElementById('titleInput').value = "";
+    document.getElementById('descInput').value = "";
+    document.getElementById('imageInput').value = "";
+  }
+
+  // Bekor qilish tugmasi
+  function cancelAdd() {
+    clearAddNewsForm();
+    document.getElementById('addMsg').textContent = "";
+  }
+
+  // Yangilikni o'chirish
+  function deleteNews(index) {
+    if (!confirm("Rostdan ham ushbu yangilikni o'chirmoqchimisiz?")) return;
+
+    const loggedUser = sessionStorage.getItem("loggedUser");
+    let newsArr = JSON.parse(localStorage.getItem(newsKey)) || [];
+
+    if (newsArr[index].login !== loggedUser) {
+      alert("Siz faqat o'zingizning yangiliklaringizni o'chira olasiz.");
+      return;
+    }
+
+    newsArr.splice(index, 1);
+    localStorage.setItem(newsKey, JSON.stringify(newsArr));
+    renderNews(newsArr);
+  }
+
+  // Yangilikni tahrirlash (faqat sarlavha va izoh)
+  function editNews(index) {
+    const newsArr = JSON.parse(localStorage.getItem(newsKey)) || [];
+    const item = newsArr[index];
+    const loggedUser = sessionStorage.getItem("loggedUser");
+
+    if (item.login !== loggedUser) {
+      alert("Siz faqat o'zingizning yangiliklaringizni tahrirlashingiz mumkin.");
+      return;
+    }
+
+    // Formani yangilik ma'lumotlari bilan to'ldirish
+
+    document.getElementById('titleInput').value = item.title;
+    document.getElementById('descInput').value = item.desc;
+    document.getElementById('addMsg').textContent = "Tahrirlash rejimida. O'zgartirishlarni saqlash uchun 'Qo'shish' tugmasini bosing.";
+
+    // O'zgartirish rejimi flagini o'rnatamiz
+
+    editingIndex = index;
+
+    // Kirish panelini yashirish va qo'shish panelini ko'rsatish
+    
+    document.getElementById('loginPanel').classList.add('hidden');
+    document.getElementById('addNewsPanel').classList.remove('hidden');
+  }
+
+  // Tahrirlash uchun global o'zgaruvchi
+  let editingIndex = null;
+
+  // Qo'shish tugmasi bosilganda tahrirlashni ham qo'llab-quvvatlash
+  function addNews() {
+    const title = document.getElementById('titleInput').value.trim();
+    const desc = document.getElementById('descInput').value.trim();
+    const file = document.getElementById('imageInput').files[0];
+
+    if (!title || !desc) {
+      alert("Iltimos, sarlavha va izohni to'ldiring.");
+      return;
+    }
+
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        saveOrUpdateNews(title, desc, event.target.result);
+      };
+      reader.readAsDataURL(file);
+    } else {
+      saveOrUpdateNews(title, desc, null);
+    }
+  }
+
+  function saveOrUpdateNews(title, desc, imgData) {
+    const loggedUser = sessionStorage.getItem("loggedUser");
+    if (!loggedUser) {
+      alert("Iltimos, avval tizimga kiring.");
+      return;
+    }
+
+    let newsArr = [];
+    try {
+      const stored = localStorage.getItem(newsKey);
+      if (stored) newsArr = JSON.parse(stored);
+    } catch(e) {
+      newsArr = [];
+    }
+
+    if (editingIndex !== null) {
+      // Yangilikni yangilash
+      if (newsArr[editingIndex].login !== loggedUser) {
+        alert("Siz faqat o'zingizning yangiliklaringizni tahrirlashingiz mumkin.");
+        return;
+      }
+      newsArr[editingIndex].title = title;
+      newsArr[editingIndex].desc = desc;
+      if (imgData) newsArr[editingIndex].img = imgData;
+
+      editingIndex = null; // rejimni o'chirish
+      document.getElementById('addMsg').textContent = "Yangilik muvaffaqiyatli yangilandi!";
+    } else {
+      // Yangi yangilik qo'shish
+      newsArr.unshift({
+        title: title,
+        desc: desc,
+        img: imgData,
+        login: loggedUser,
+        author: allowedUsers[loggedUser].name
+      });
+      document.getElementById('addMsg').textContent = "Yangilik muvaffaqiyatli qo'shildi!";
+    }
+
+    try {
+      localStorage.setItem(newsKey, JSON.stringify(newsArr));
+      renderNews(newsArr);
+      clearAddNewsForm();
+      setTimeout(() => {
+        document.getElementById('addMsg').textContent = "";
+      }, 3000);
+    } catch (e) {
+      alert("Yangiliklarni saqlashda xatolik yuz berdi.");
+    }
+  }
+</script>
+</body>
+</html>

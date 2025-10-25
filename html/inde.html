@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📚 Elektron kutubxona</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f7f9fc; }
+    header { background: #004080; color: white; padding: 15px; text-align: center; font-size: 24px; }
+    .container { max-width: 900px; margin: 30px auto; padding: 0 15px; }
+    .sinflar { text-align: center; margin-bottom: 25px;}
+    .sinflar button {
+      padding: 12px 20px;
+      background: orange;
+      border: none;
+      border-radius: 10px;
+      margin: 8px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .sinflar button:hover { background: #00bfff; transform: scale(1.05); }
+    .fanlar { display: none; text-align: center; }
+    /* .fanlar a {
+      display: inline-block;
+      padding: 12px 15px;
+      background: #004080;
+      color: white;
+      margin: 8px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 17px;
+      transition: 0.3s;
+    } */
+
+    .fanlar a:hover { background: #00bfff; }
+
+body{
+  background-color: black;
+}
+
+  </style>
+</head>
+<body>
+
+  <header>📖 Elektron kutubxona</header>
+
+  
+<!--      
+      <a style="margin-left: 10px;" class="one" href="" target="_blank"><img style="margin-top: 20px;" src="../sinflar img/7.png" alt=""></a>
+      <a style="margin-left: 960px;" class="two" href="https://elibrary.tdpu.uz/darsliklar/maktab-darsliklari/8-sinf-darsiklar" target="_blank"><img style="margin-top: -390px;" src="../sinflar img/8.png" alt=""></a> 
+      <a style="margin-left: 480px;margin-top: -20px;" class="three" href="https://elibrary.tdpu.uz/darsliklar/maktab-darsliklari/9-sinf-darsliklar" target="_blank"><img src="../sinflar img/9.png" alt=""></a> <br>
+      <a class="four" href="https://elibrary.tdpu.uz/darsliklar/maktab-darsliklari/10-sinf-darsliklar" target="_blank"><img src="../sinflar img/10.png" alt=""></a> 
+      <a style="margin-left: 500px;" class="five" href="https://elibrary.tdpu.uz/darsliklar/maktab-darsliklari/11-sinf-darsliklar" target="_blank"><img src="../sinflar img/11.png" alt=""></a> 
+    -->
+
+
+    <div class="gridbox">
+      <div class="griditem">
+        <a href="https://elibrary.tdpu.uz/darsliklar/maktab-darsliklari/7-sinf-darsiklar">
+          <img src="../sinflar img/7.png" alt="">
+        </a>
+      </div>
+      <div class="griditem2">
+        
+      </div>
+      <div class="griditem">
+        <a href="https://elibrary.tdpu.uz/darsliklar/maktab-darsliklari/8-sinf-darsiklar">
+          <img src="../sinflar img/8.png" alt="">
+        </a>
+      </div>
+      <div class="griditem2"></div>
+      <div class="griditem">
+        <a href="https://elibrary.tdpu.uz/darsliklar/maktab-darsliklari/9-sinf-darsliklar">
+          <img src="../sinflar img/9.png" alt="">
+        </a>
+      </div>
+      <div class="griditem2"></div>
+      <div class="griditem">
+        <a href="https://elibrary.tdpu.uz/darsliklar/maktab-darsliklari/10-sinf-darsliklar">
+          <img src="../sinflar img/10.png" alt="">
+        </a>
+      </div>
+      <div class="griditem2"></div>
+      <div class="griditem">
+        <a href="https://elibrary.tdpu.uz/darsliklar/maktab-darsliklari/11-sinf-darsliklar">
+          <img src="../sinflar img/11.png" alt="">
+        </a>
+      </div>
+    </div>
+    <style>
+      .gridbox{
+        display: grid;
+        gap: 2px;
+        grid-template-columns: 400px 400px 400px;
+        grid-template-rows: 300px 300px 300px;
+        justify-content: center;
+        margin-top: 10px;
+      }
+      .griditem{
+        background-color: antiquewhite;
+        width: 100%;
+      }
+      .griditem img{
+        width: 100%;
+      }
+    </style>
+
+<script>
+  function showFanlar(sinf) {
+    document.querySelectorAll('.fanlar').forEach(div => div.style.display = 'none');
+    document.getElementById('fan' + sinf).style.display = 'block';
+  }
+
+  // 8-11 sinflar uchun avtomatik fanlar
+  const fanlar = [
+    "onatili","adabiyot","matematika","algebra","geometriya",
+    "fizika","kimyo","biologiya","tarix","huquq","informatika",
+    "ingliz","rus","jismoniy","chizmachilik","texnologiya","geografiya","musiqa"
+  ];
+
+  [8,9,10,11].forEach(sinf=>{
+    const div = document.getElementById('fan'+sinf);
+    fanlar.forEach(fan=>{
+      const a = document.createElement('a');
+      a.href = `../pdf/${sinf}/${fan}.pdf`;
+      a.target = "_blank";
+      a.textContent = fan.charAt(0).toUpperCase()+fan.slice(1);
+      div.appendChild(a);
+    });
+  });
+</script>
+
+</body>
+</html>

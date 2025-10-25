@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dars jadvali</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        button {
+            border: none;
+            padding: 20px;
+            border-radius: 12px;
+            background-color: orange;
+            cursor: pointer;
+            margin: 10px;
+        }
+        button:hover {
+            transform: scale(1.1);
+            transition: 0.3s;
+            background-color: aqua;
+        }
+        button:active {
+            transform: scale(0.9);
+            background-color: green;
+        }
+        a {
+            text-decoration: none;
+        }
+        .jadval {
+            display: none; /* Avvaliga hammasi ko‘rinmasin */
+            text-align: center;
+            margin-top: 30px;
+        }
+        .jadval img {
+            max-width: 90%;
+            height: auto;
+        }
+        .tugma{ 
+            margin-left: 220px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Tugmalar -->
+    <a href="#"><button class="tugma" onclick="showJadval('7sinf')">7-sinf dars jadvali</button></a>
+    <a href="#"><button onclick="showJadval('8sinf')">8-sinf dars jadvali</button></a>
+    <a href="#"><button onclick="showJadval('9asinf')">9a-sinf dars jadvali</button></a>
+    <a href="#"><button onclick="showJadval('9bsinf')">9b-sinf dars jadvali</button></a>
+    <a href="#"><button onclick="showJadval('10sinf')">10-sinf dars jadvali</button></a>
+    <a href="#"><button onclick="showJadval('11sinf')">11-sinf dars jadvali</button></a>
+
+    <!-- Jadval bo‘limlari -->
+    <div id="7sinf" class="jadval">
+        <h1>7-sinf dars jadvali</h1>
+        <img src="../img/7-sinf.png" alt="7-sinf dars jadvali">
+    </div>
+
+    <div id="8sinf" class="jadval">
+        <h1>8-sinf dars jadvali</h1>
+        <img src="../img/8.png" alt="8-sinf dars jadvali">
+    </div>
+
+    <div id="9asinf" class="jadval">
+        <h1>9a-sinf dars jadvali</h1>
+        <img src="../img/9a.png" alt="9a-sinf dars jadvali">
+    </div>
+
+    <div id="9bsinf" class="jadval">
+        <h1>9b-sinf dars jadvali</h1>
+        <img src="../img/9b.png" alt="9b-sinf dars jadvali">
+    </div>
+
+    <div id="10sinf" class="jadval">
+        <h1>10-sinf dars jadvali</h1>
+        <img src="../img/10.png" alt="10-sinf dars jadvali">
+    </div>
+
+    <div id="11sinf" class="jadval">
+        <h1>11-sinf dars jadvali</h1>
+        <img src="../img/11.png" alt="11-sinf dars jadvali">
+    </div>
+
+    <script>
+        function showJadval(id) {
+            // Barcha jadval bo‘limlarini yashiramiz
+            const allJadval = document.querySelectorAll('.jadval');
+            allJadval.forEach(div => div.style.display = 'none');
+
+            // Faqat bosilgan tugmaga mos bo‘lganini ko‘rsatamiz
+            document.getElementById(id).style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
